@@ -2,7 +2,8 @@
 node_modules/
 
 # Generated output
-src/
+.astro/
+public/assets/vendor/
 dist/
 coverage/
 

@@ -11,13 +11,13 @@ export function initHome() {
     event.preventDefault()
     if (!validateForm(event.currentTarget)) return
     sessionStorage.setItem(keys.personal, $('#personal-name').value.trim())
-    location.href = 'novo-treino.html'
+    location.href = 'novo-treino'
   })
 
   $('#assessment-link').addEventListener('click', () => {
     if (!validateForm($('#personal-form'))) return
     const name = $('#personal-name').value.trim()
     sessionStorage.setItem(keys.personal, name)
-    location.href = 'avaliacao.html'
+    location.href = 'avaliacao'
   })
 }

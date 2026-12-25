@@ -1,0 +1,84 @@
+---
+/* =========================================================
+   BASE — o que se repete em todas as telas: <head>, cabeçalho com o alternador de tema e scripts.
+
+   Props:
+     titulo, descricao   texto da aba e da descrição (também vão para o Open Graph)
+     caminho             endereço da tela sem barra ('' = início); gera o canonical e o og:url
+     classeCorpo         classes do <body>
+     pdf                 carrega o html2pdf.js (só nas telas que geram PDF)
+     indexar             false → noindex, sem canonical/Open Graph (página 404)
+   ========================================================= */
+import '../styles/site.css'
+
+interface Props {
+  titulo: string
+  descricao: string
+  caminho?: string
+  classeCorpo?: string
+  pdf?: boolean
+  indexar?: boolean
+}
+
+const {
+  titulo,
+  descricao,
+  caminho = '',
+  classeCorpo = 'app-shell',
+  pdf = false,
+  indexar = true
+} = Astro.props
+
+const SITE = 'https://davi-furtado.github.io/PDFit/'
+const url = SITE + caminho
+const baseHref = import.meta.env.BASE_URL.replace(/\/?$/, '/')
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    {!indexar && <meta name="robots" content="noindex" />}
+    {/* A página 404 é entregue em qualquer endereço: os links relativos precisam de uma base fixa. */}
+    {!indexar && <base href={baseHref} />}
+    {indexar && (
+      <>
+        <link rel="canonical" href={url} />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="pt_BR" />
+        <meta property="og:site_name" content="PDFit" />
+        <meta property="og:title" content={titulo} />
+        <meta property="og:description" content={descricao} />
+        <meta property="og:url" content={url} />
+      </>
+    )}
+
+    <link rel="icon" href="favicon.ico" />
+    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css" />
+    <link
+      rel="stylesheet"
+      href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css"
+    />
+  </head>
+
+  {/* main.js liga só o alternador de tema quando o <body> tem id="body" (página 404) */}
+  <body id={indexar ? undefined : 'body'} class={classeCorpo}>
+    <header class="app-header container">
+      <a class="brand" href="./">
+        PDFit
+      </a>
+      <button class="theme-toggle" id="theme-toggle" type="button"></button>
+    </header>
+
+    <slot />
+
+    {pdf && (
+      <script is:inline src="assets/vendor/html2pdf/html2pdf.bundle.min.js" />
+    )}
+    <script is:inline type="module" src="assets/js/main.js"></script>
+  </body>
+</html>

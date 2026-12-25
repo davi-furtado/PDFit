@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro'
+---
+
+<Base
+  titulo="Página não encontrada | PDFit"
+  descricao="PDFit - Página não encontrada."
+  classeCorpo="app-shell d-flex flex-column"
+  indexar={false}
+>
+  <main class="container flex-grow-1 d-flex align-items-center justify-content-center py-4 py-md-5">
+    <section
+      class="content-card text-center w-100"
+      style="max-width: 620px"
+      aria-labelledby="not-found-title"
+    >
+      <p
+        class="display-1 fw-bold mb-0"
+        style="color: var(--pdfit-blue)"
+        aria-hidden="true"
+      >
+        404
+      </p>
+      <h1 id="not-found-title" class="fs-2 mt-2 mb-3">
+        Página não encontrada
+      </h1>
+      <p class="text-body-secondary mb-4">
+        O endereço acessado não existe ou foi movido. Volte para o início para
+        continuar criando seus PDFs.
+      </p>
+      <a class="btn btn-primary" href="./">
+        Voltar para o início
+      </a>
+    </section>
+  </main>
+</Base>

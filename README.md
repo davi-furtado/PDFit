@@ -2,6 +2,7 @@
 
 # PDFit
 
+![Astro](https://img.shields.io/badge/Astro-7-BC52EE?style=for-the-badge&logo=astro&logoColor=white)
 ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/css-%23663399.svg?style=for-the-badge&logo=css&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
@@ -32,6 +33,7 @@ Facilitar o trabalho de personal trainers na criação de documentos profissiona
 
 ## 🛠️ Tecnologias
 
+- Astro
 - HTML5
 - CSS3
 - JavaScript
@@ -41,7 +43,7 @@ Facilitar o trabalho de personal trainers na criação de documentos profissiona
 
 ### Arquitetura
 
-O PDFit é uma aplicação frontend-only formada por páginas HTML estáticas e módulos JavaScript executados diretamente pelo navegador. Bootstrap, Bootstrap Icons e html2pdf.js são mantidos como dependências npm e materializados nos diretórios publicados.
+O PDFit é uma aplicação frontend-only gerada pelo [Astro](https://astro.build): as páginas (`src/pages/`) são montadas em volta de um layout único (`src/layouts/Base.astro`) e os módulos JavaScript rodam diretamente no navegador. Bootstrap, Bootstrap Icons e html2pdf.js são dependências npm copiadas para `public/assets/vendor/`.
 
 Não haverá:
 
@@ -59,24 +61,53 @@ Os dados serão processados localmente no navegador.
 
 ```text
 PDFit/
-├── index.html                 # T01 — tela principal
-├── novo-treino.html           # T02 — dados iniciais do treino
-├── editor-treino.html         # T03 — editor de treino
-├── avaliacao.html             # T04 — avaliação física
-├── 404.html                   # página de erro do GitHub Pages
+├── src/
+│   ├── layouts/Base.astro     # <head>, cabeçalho e scripts de todas as telas
+│   ├── pages/
+│   │   ├── index.astro        # T01 — tela principal
+│   │   ├── novo-treino.astro  # T02 — dados iniciais do treino
+│   │   ├── editor-treino.astro # T03 — editor de treino
+│   │   ├── avaliacao.astro    # T04 — avaliação física
+│   │   └── 404.astro          # página de erro do GitHub Pages
+│   └── styles/site.css        # estilos da aplicação
+├── public/                    # copiado como está para o site
+│   ├── assets/js/             # módulos da aplicação
+│   ├── assets/vendor/         # gerado pelo npm (ignorado pelo Git)
+│   └── favicon.ico
+├── ferramentas/               # cópia das dependências para vendor/
+├── integracoes/               # servidor local com URLs limpas e 404
+├── astro.config.mjs           # endereço do site e base /PDFit
 ├── DESIGN.md                  # tokens, telas e decisões de interface
-├── css/                       # estilos da aplicação
-├── js/                        # módulos da aplicação
-├── src/                       # assets gerados pelo npm (ignorado pelo Git)
-├── package.json               # dependências npm e cópia de ativos
-└── README.md
+└── package.json
 ```
 
-As páginas ficam na raiz e navegam entre si por links relativos com arquivos HTML (`novo-treino.html`, `editor-treino.html` e `avaliacao.html`). Isso mantém o projeto compatível com a publicação flat do GitHub Pages, inclusive quando o repositório é servido em `/PDFit/`.
+As telas navegam entre si por links relativos sem `.html` (`novo-treino`, `editor-treino` e `avaliacao`). O build gera um arquivo por tela (`avaliacao.html`), então os endereços antigos com `.html` continuam funcionando.
 
-Para atualizar os arquivos estáticos fornecidos pelo npm após instalar as dependências, execute `npm run prepare-assets`. Os arquivos gerados ficam em `src/` e são criados novamente pelo workflow antes do deploy. O site pode ser testado com qualquer servidor HTTP estático, por exemplo `python -m http.server`.
+### Rodar localmente
+
+Precisa do [Node.js](https://nodejs.org) 22.23 ou mais novo (o deploy usa o 26).
+
+```bash
+git clone https://github.com/davi-furtado/PDFit.git
+cd PDFit
+npm install
+npm run dev
+```
+
+Abra http://localhost. O servidor usa a porta 80; se ela estiver ocupada ou bloqueada, rode `npm run dev -- --port 4321`.
+
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | servidor local com recarga automática, URLs sem `.html` e página 404 como no GitHub Pages |
+| `npm run build` | gera o site pronto em `dist/` |
+| `npm run preview` | serve o `dist/` como vai para o ar, em `/PDFit/` |
+| `npm run prepare-assets` | copia os arquivos das dependências para `public/assets/vendor/` (roda sozinho antes de `dev` e `build`) |
+| `npm run lint` | procura erros com o ESLint (`npm run lint:fix` corrige o que der) |
+| `npm run format` | formata o projeto com o Prettier (`npm run format:check` só confere) |
+| `npm run check` | lint e conferência da formatação |
+
 O estado temporário do personal e do treino é mantido em `sessionStorage`, sem persistência após o fechamento da sessão do navegador.
-O `404.html` calcula o caminho base em tempo de execução e injeta o link correto para a home e para o script auxiliar, funcionando também em URLs inexistentes dentro de subpastas.
+A página 404 usa `<base href>` com o caminho do site, então funciona também em URLs inexistentes dentro de subpastas.
 
 ### Decisões de implementação
 
@@ -564,7 +595,7 @@ Ao atualizar ou fechar a página, os dados poderão ser perdidos, pois não exis
 
 ## 🚀 Publicação
 
-O projeto é publicado no GitHub Pages a partir do workflow de Actions. Em **Settings > Pages**, a origem deve estar configurada como **GitHub Actions**. Cada push na branch `main` publica a raiz estática do projeto, sem depender de um build do Vite.
+O deploy é feito pelo GitHub Actions: a cada push na `main` ele roda `npm run build` e publica a pasta `dist/`. Em pull requests roda só o build. Em **Settings > Pages**, a origem deve ser **GitHub Actions**.
 
 ## 📌 Status do Projeto
 

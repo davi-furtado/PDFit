@@ -9,7 +9,7 @@ export function initWorkoutEditor() {
 
   const workout = load(keys.workout)
   if (!workout) {
-    location.href = 'novo-treino.html'
+    location.href = 'novo-treino'
     return
   }
 
