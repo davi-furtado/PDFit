@@ -7,7 +7,7 @@ import { $, escapeHtml, fileToDataUrl, validateForm } from './utils.js'
 export function initAssessment() {
   setupTheme()
   if (!personal()) {
-    location.href = 'index.html'
+    location.href = './'
     return
   }
   const data = {

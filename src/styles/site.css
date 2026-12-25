@@ -42,7 +42,7 @@ body {
   margin-right: 0;
 }
 
-body[data-theme="dark"] {
+body[data-theme='dark'] {
   --pdfit-ink: #e5e7eb;
   --pdfit-blue: #8ab4ff;
   --pdfit-soft: #17243d;
@@ -78,7 +78,7 @@ body[data-theme="dark"] {
 }
 
 .brand::before {
-  content: "\f43f";
+  content: '\f43f';
   margin-right: 0.35rem;
   font-family: bootstrap-icons, sans-serif;
 }

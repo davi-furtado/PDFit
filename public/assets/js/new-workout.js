@@ -7,7 +7,7 @@ export function initNewWorkout() {
   setupTheme()
 
   if (!personal()) {
-    location.href = 'index.html'
+    location.href = './'
     return
   }
 
@@ -22,6 +22,6 @@ export function initNewWorkout() {
       comentarioGeral: '',
       dias: daysFor(split)
     })
-    location.href = 'editor-treino.html'
+    location.href = 'editor-treino'
   })
 }

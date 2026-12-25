@@ -79,7 +79,7 @@ As imagens são exibidas em cards com prévia, nome, reordenação e remoção. 
 
 ### T05 — Página 404
 
-A página 404 é independente do bundle principal para funcionar no fallback do GitHub Pages mesmo quando o usuário acessa uma URL profunda. Ela mantém a marca, permite alternar o tema e calcula o caminho base do projeto (`/PDFit/` ou raiz) para retornar ao início.
+A página 404 usa o mesmo layout das outras telas, com `<base href>` apontando para a raiz do site, para funcionar no fallback do GitHub Pages mesmo em uma URL profunda. Ela mantém a marca, permite alternar o tema e leva de volta ao início.
 
 ## Responsividade
 
@@ -101,4 +101,4 @@ Os documentos são renderizados localmente com `html2pdf.js`:
 
 ## Navegação e deploy
 
-O projeto é um MPA do Vite com páginas HTML independentes. Os links entre telas usam arquivos relativos, e o build usa base relativa (`./`) para funcionar no subcaminho do GitHub Pages sem depender de domínio ou organização específicos. O build inclui explicitamente `index.html`, `novo-treino.html`, `editor-treino.html`, `avaliacao.html` e `404.html`.
+O projeto é um site estático do Astro com uma página por tela (`src/pages/`) e um layout único (`src/layouts/Base.astro`). Os links entre telas são relativos e sem `.html`. O build usa a base `/PDFit`, definida em `astro.config.mjs`, e gera `index.html`, `novo-treino.html`, `editor-treino.html`, `avaliacao.html` e `404.html` em `dist/`.
