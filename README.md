@@ -2,15 +2,22 @@
 
 # PDFit
 
-![Astro](https://img.shields.io/badge/Astro-BC52EE?style=for-the-badge&logo=astro&logoColor=white)
-![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/css-%23663399.svg?style=for-the-badge&logo=css&logoColor=white)
-![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
+_Fichas de treino e avaliações físicas em PDF, direto no navegador._
 
-![Bootstrap](https://img.shields.io/badge/bootstrap-%238511FA.svg?style=for-the-badge&logo=bootstrap&logoColor=white)
-![License MIT](https://img.shields.io/badge/license-MIT-yellow.svg?style=for-the-badge)
+![Astro](https://img.shields.io/badge/Astro-BC52EE?style=for-the-badge&logo=astro&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green?style=for-the-badge)](LICENSE)
+
+🇧🇷 Português | [🇺🇸 English](en.md)
+
+[Acessar o site](https://davi-furtado.github.io/PDFit/)
 
 </div>
+
+## Sobre
 
 Sistema web para criação de fichas de treino e avaliações físicas em PDF, desenvolvido para personal trainers.
 
@@ -18,7 +25,9 @@ O PDFit permite preencher os dados de um aluno, montar treinos personalizados e 
 
 A aplicação é uma aplicação estática, sem necessidade de backend, banco de dados ou sistema de autenticação.
 
-## 🎯 Objetivo
+![Tela inicial do PDFit, com o nome do personal trainer e os botões de treino e avaliação](docs/capa.webp)
+
+### Objetivo
 
 Facilitar o trabalho de personal trainers na criação de documentos profissionais para seus alunos, permitindo:
 
@@ -31,101 +40,42 @@ Facilitar o trabalho de personal trainers na criação de documentos profissiona
 - Gerar PDFs diretamente no navegador;
 - Utilizar a aplicação em computadores, tablets e celulares.
 
-## 🛠️ Tecnologias
+## Funcionalidades
 
-- Astro
-- HTML5
-- CSS3
-- JavaScript
-- Bootstrap
-- html2pdf.js
-- GitHub Pages
+- Ficha de treino com divisão AB, ABC ou ABCD, exercícios, séries, repetições e comentários.
+- Avaliação física com 13 medidas, comentário e várias imagens.
+- Exercícios e imagens reordenáveis, com a ordem mantida no PDF.
+- Pré-visualização antes de baixar o PDF.
+- Modo escuro e modo claro.
+- Dados e imagens processados só no navegador, sem envio para servidor.
 
-### Arquitetura
+## Instalação
 
-O PDFit é uma aplicação frontend-only gerada pelo [Astro](https://astro.build): as páginas (`src/pages/`) são montadas em volta de um layout único (`src/layouts/Base.astro`) e os módulos JavaScript rodam diretamente no navegador. Bootstrap, Bootstrap Icons e html2pdf.js são dependências npm copiadas para `public/assets/vendor/`.
+### Requisitos
 
-Não haverá:
+- [Node.js](https://nodejs.org) 22.23 ou mais novo (o deploy usa o 26)
 
-- Backend;
-- API;
-- Banco de dados;
-- Login;
-- Cadastro de usuários;
-- Armazenamento permanente de alunos;
-- Armazenamento de imagens em servidor.
-
-Os dados serão processados localmente no navegador.
-
-### Estrutura atual do projeto
-
-```text
-PDFit/
-├── src/
-│   ├── layouts/Base.astro     # <head>, cabeçalho e scripts de todas as telas
-│   ├── pages/
-│   │   ├── index.astro        # T01 — tela principal
-│   │   ├── novo-treino.astro  # T02 — dados iniciais do treino
-│   │   ├── editor-treino.astro # T03 — editor de treino
-│   │   ├── avaliacao.astro    # T04 — avaliação física
-│   │   └── 404.astro          # página de erro do GitHub Pages
-│   └── styles/site.css        # estilos da aplicação
-├── public/                    # copiado como está para o site
-│   ├── assets/js/             # módulos da aplicação
-│   ├── assets/vendor/         # gerado pelo npm (ignorado pelo Git)
-│   └── favicon.ico
-├── ferramentas/               # cópia das dependências para vendor/
-├── integracoes/               # servidor local com URLs limpas e 404
-├── astro.config.mjs           # endereço do site e base /PDFit
-├── DESIGN.md                  # tokens, telas e decisões de interface
-└── package.json
-```
-
-As telas navegam entre si por links relativos sem `.html` (`novo-treino`, `editor-treino` e `avaliacao`). O build gera um arquivo por tela (`avaliacao.html`), então os endereços antigos com `.html` continuam funcionando.
-
-### Rodar localmente
-
-Precisa do [Node.js](https://nodejs.org) 22.23 ou mais novo (o deploy usa o 26).
+### Passo a passo
 
 ```bash
 git clone https://github.com/davi-furtado/PDFit.git
 cd PDFit
 npm install
+```
+
+## Como usar
+
+[Acesse o site](https://davi-furtado.github.io/PDFit/), informe o nome do personal trainer e escolha **Criar treino** ou **Avaliação física**. Preencha os dados, confira a prévia e baixe o PDF.
+
+Para abrir no seu computador:
+
+```bash
 npm run dev
 ```
 
 Abra http://localhost. O servidor usa a porta 80; se ela estiver ocupada ou bloqueada, rode `npm run dev -- --port 4321`.
 
-| Comando | O que faz |
-| --- | --- |
-| `npm run dev` | servidor local com recarga automática, URLs sem `.html` e página 404 como no GitHub Pages |
-| `npm run build` | gera o site pronto em `dist/` |
-| `npm run preview` | serve o `dist/` como vai para o ar, em `/PDFit/` |
-| `npm run prepare-assets` | copia os arquivos das dependências para `public/assets/vendor/` (roda sozinho antes de `dev` e `build`) |
-| `npm run lint` | procura erros com o ESLint (`npm run lint:fix` corrige o que der) |
-| `npm run format` | formata o projeto com o Prettier (`npm run format:check` só confere) |
-| `npm run check` | lint e conferência da formatação |
-
-O estado temporário do personal e do treino é mantido em `sessionStorage`, sem persistência após o fechamento da sessão do navegador.
-A página 404 usa `<base href>` com o caminho do site, então funciona também em URLs inexistentes dentro de subpastas.
-
-### Decisões de implementação
-
-- A biblioteca `html2pdf.js` é carregada localmente, sem CDN.
-- O PDF do treino é A4 em orientação paisagem.
-- O PDF da avaliação física é A4 em orientação retrato.
-- Os arquivos são baixados como `PDFit-treino-Nome.pdf` e `PDFit-avaliacao-Nome.pdf`.
-- A reordenação de exercícios e imagens é feita por botões de subir e descer.
-- O nome do aluno é obrigatório na avaliação; as medidas são opcionais.
-- Medidas não preenchidas aparecem como linhas em branco no PDF para preenchimento manual.
-- Imagens aceitas: JPG, JPEG e PNG, processadas como dados locais no navegador.
-- O modo escuro é o padrão e pode ser alternado para modo claro em todas as telas.
-- Bootstrap Icons é carregado localmente e usado nos botões, navegação, ações e estados da aplicação.
-- A pré-visualização do PDF acompanha o tema da tela, mas a exportação sempre usa fundo e conteúdo claros.
-- A pré-visualização permanece visível antes do download para evitar a geração de uma página vazia.
-- Cada imagem da avaliação ocupa uma página A4 própria no PDF.
-
-## 📱 Mapa de Telas
+## Mapa de Telas
 
 ### T01 — Tela Principal
 
@@ -150,9 +100,9 @@ T01 — Tela Principal
 └── Avaliação Física
    └── T04 — Avaliação Física
       └── PDF da Avaliação
-    ```
+```
 
-## 🏋️ Módulo de Treinos
+## Módulo de Treinos
 
 ### T02 — Novo Treino
 
@@ -231,7 +181,7 @@ A ordem dos exercícios deverá ser mantida no PDF.
 
 O treino poderá possuir um comentário geral opcional.
 
-## 📏 Módulo de Avaliação Física
+## Módulo de Avaliação Física
 
 ### T04 — Avaliação Física
 
@@ -283,7 +233,7 @@ Funcionalidades:
 
 As imagens serão processadas localmente no navegador.
 
-## 📄 Geração de PDFs
+## Geração de PDFs
 
 O PDFit deverá gerar dois tipos principais de documentos:
 
@@ -318,7 +268,7 @@ O documento deverá apresentar:
 
 Os PDFs serão gerados localmente no navegador, sem envio dos dados para um servidor.
 
-## 📋 Requisitos Funcionais
+## Requisitos Funcionais
 
 | ID | Requisito |
 | --- | --- |
@@ -346,7 +296,7 @@ Os PDFs serão gerados localmente no navegador, sem envio dos dados para um serv
 | RF22 | Permitir reordenar imagens |
 | RF23 | Gerar PDF da avaliação física |
 
-## ⚙️ Requisitos Não Funcionais
+## Requisitos Não Funcionais
 
 | ID | Requisito |
 | --- | --- |
@@ -363,7 +313,7 @@ Os PDFs serão gerados localmente no navegador, sem envio dos dados para um serv
 | RNF11 | A ordem dos exercícios deverá ser preservada no PDF |
 | RNF12 | A ordem das imagens deverá ser preservada no PDF |
 
-## 📐 Regras de Negócio
+## Regras de Negócio
 
 | ID | Regra |
 | --- | --- |
@@ -389,7 +339,7 @@ Os PDFs serão gerados localmente no navegador, sem envio dos dados para um serv
 | RN20 | Os dados não serão persistidos após o fechamento ou atualização da página |
 | RN21 | As imagens permanecerão somente no processamento local do navegador |
 
-## 🗃️ Estrutura dos Dados
+## Estrutura dos Dados
 
 ### Treino
 
@@ -449,7 +399,7 @@ Os PDFs serão gerados localmente no navegador, sem envio dos dados para um serv
 }
 ```
 
-## 📊 Backlog
+## Backlog
 
 ### Sprint 1 — Fundação e Fluxo Principal
 
@@ -541,7 +491,7 @@ Resultado esperado:
 
 PDFit funcionando e disponível publicamente através do GitHub Pages.
 
-## 🗺️ Roadmap
+## Roadmap
 
 ```text
 M0 — Planejamento
@@ -567,7 +517,7 @@ Sprint 5
 M5 — MVP Publicado
 ```
 
-## 🚫 Fora do Escopo
+## Fora do Escopo
 
 O PDFit não terá, inicialmente:
 
@@ -585,7 +535,7 @@ O PDFit não terá, inicialmente:
 - Sistema de pagamentos;
 - Aplicativo mobile nativo.
 
-## 🔐 Privacidade
+## Privacidade
 
 O PDFit foi planejado para trabalhar localmente no navegador.
 
@@ -593,11 +543,11 @@ As informações preenchidas e as imagens utilizadas para gerar os documentos n�
 
 Ao atualizar ou fechar a página, os dados poderão ser perdidos, pois não existe persistência de dados na versão inicial.
 
-## 🚀 Publicação
+## Publicação
 
 O deploy é feito pelo GitHub Actions: a cada push na `main` ele roda `npm run build` e publica a pasta `dist/`. Em pull requests roda só o build. Em **Settings > Pages**, a origem deve ser **GitHub Actions**.
 
-## 📌 Status do Projeto
+## Status do Projeto
 
 Em desenvolvimento 🚧
 
@@ -616,6 +566,111 @@ Entregar uma aplicação funcional capaz de:
 9. Funcionar em dispositivos móveis e computadores;
 10. Ser publicada no GitHub Pages.
 
+## Desenvolvimento
+
+### Tecnologias
+
+- Astro
+- HTML5
+- CSS3
+- JavaScript
+- Bootstrap
+- html2pdf.js
+- GitHub Pages
+
+### Arquitetura
+
+O PDFit é uma aplicação frontend-only gerada pelo [Astro](https://astro.build): as páginas (`src/pages/`) são montadas em volta de um layout único (`src/layouts/Base.astro`) e os módulos JavaScript rodam diretamente no navegador. Bootstrap, Bootstrap Icons e html2pdf.js são dependências npm copiadas para `public/assets/vendor/`.
+
+Não haverá:
+
+- Backend;
+- API;
+- Banco de dados;
+- Login;
+- Cadastro de usuários;
+- Armazenamento permanente de alunos;
+- Armazenamento de imagens em servidor.
+
+Os dados serão processados localmente no navegador.
+
+### Estrutura atual do projeto
+
+```text
+PDFit/
+├── src/
+│   ├── layouts/Base.astro     # <head>, cabeçalho e scripts de todas as telas
+│   ├── pages/
+│   │   ├── index.astro        # T01 — tela principal
+│   │   ├── novo-treino.astro  # T02 — dados iniciais do treino
+│   │   ├── editor-treino.astro # T03 — editor de treino
+│   │   ├── avaliacao.astro    # T04 — avaliação física
+│   │   └── 404.astro          # página de erro do GitHub Pages
+│   └── styles/site.css        # estilos da aplicação
+├── public/                    # copiado como está para o site
+│   ├── assets/js/             # módulos da aplicação
+│   ├── assets/vendor/         # gerado pelo npm (ignorado pelo Git)
+│   └── favicon.ico
+├── ferramentas/               # cópia das dependências para vendor/
+├── integracoes/               # servidor local com URLs limpas e 404
+├── astro.config.mjs           # endereço do site e base /PDFit
+├── DESIGN.md                  # tokens, telas e decisões de interface
+└── package.json
+```
+
+As telas navegam entre si por links relativos sem `.html` (`novo-treino`, `editor-treino` e `avaliacao`). O build gera um arquivo por tela (`avaliacao.html`), então os endereços antigos com `.html` continuam funcionando.
+
+### Comandos
+
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | servidor local com recarga automática, URLs sem `.html` e página 404 como no GitHub Pages |
+| `npm run build` | gera o site pronto em `dist/` |
+| `npm run preview` | serve o `dist/` como vai para o ar, em `/PDFit/` |
+| `npm run prepare-assets` | copia os arquivos das dependências para `public/assets/vendor/` (roda sozinho antes de `dev` e `build`) |
+| `npm run lint` | procura erros com o ESLint (`npm run lint:fix` corrige o que der) |
+| `npm run format` | formata o projeto com o Prettier (`npm run format:check` só confere) |
+| `npm run check` | lint e conferência da formatação |
+
+O estado temporário do personal e do treino é mantido em `sessionStorage`, sem persistência após o fechamento da sessão do navegador.
+A página 404 usa `<base href>` com o caminho do site, então funciona também em URLs inexistentes dentro de subpastas.
+
+### Decisões de implementação
+
+- A biblioteca `html2pdf.js` é carregada localmente, sem CDN.
+- O PDF do treino é A4 em orientação paisagem.
+- O PDF da avaliação física é A4 em orientação retrato.
+- Os arquivos são baixados como `PDFit-treino-Nome.pdf` e `PDFit-avaliacao-Nome.pdf`.
+- A reordenação de exercícios e imagens é feita por botões de subir e descer.
+- O nome do aluno é obrigatório na avaliação; as medidas são opcionais.
+- Medidas não preenchidas aparecem como linhas em branco no PDF para preenchimento manual.
+- Imagens aceitas: JPG, JPEG e PNG, processadas como dados locais no navegador.
+- O modo escuro é o padrão e pode ser alternado para modo claro em todas as telas.
+- Bootstrap Icons é carregado localmente e usado nos botões, navegação, ações e estados da aplicação.
+- A pré-visualização do PDF acompanha o tema da tela, mas a exportação sempre usa fundo e conteúdo claros.
+- A pré-visualização permanece visível antes do download para evitar a geração de uma página vazia.
+- Cada imagem da avaliação ocupa uma página A4 própria no PDF.
+
+## Histórico de versões
+
+Ainda não há versões publicadas. Todas as mudanças estão no [histórico de commits](https://github.com/davi-furtado/PDFit/commits/main).
+
+## Como contribuir
+
+Encontrou um erro ou tem uma ideia? Abra uma [issue](https://github.com/davi-furtado/PDFit/issues). Para enviar uma mudança:
+
+1. Faça um [fork](https://github.com/davi-furtado/PDFit/fork) do repositório.
+2. Crie um branch: `git checkout -b minha-mudanca`.
+3. Faça o commit: `git commit -m "Descreva a mudança"`.
+4. Envie o branch: `git push origin minha-mudanca`.
+5. Abra um pull request.
+
+Antes de enviar, rode `npm run check`.
+
+## Autores
+
+- [Davi Reis Furtado](https://github.com/davi-furtado)
+
 ## Licença
 
-Este projeto está licenciado sob a Licença MIT. Consulte o arquivo [LICENSE](LICENSE) para mais detalhes.
+Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
