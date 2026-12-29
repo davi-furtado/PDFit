@@ -607,27 +607,60 @@ Os dados serão processados localmente no navegador.
 
 ### Estrutura atual do projeto
 
+Gerada com o [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n`); os comentários foram acrescentados à mão:
+
 ```text
 PDFit/
-├── src/
-│   ├── layouts/Base.astro     # <head>, cabeçalho e scripts de todas as telas
-│   ├── pages/
-│   │   ├── index.astro        # T01 — tela principal
-│   │   ├── novo-treino.astro  # T02 — dados iniciais do treino
-│   │   ├── editor-treino.astro # T03 — editor de treino
-│   │   ├── avaliacao.astro    # T04 — avaliação física
-│   │   └── 404.astro          # página de erro do GitHub Pages
-│   └── styles/site.css        # estilos da aplicação
-├── public/                    # copiado como está para o site
-│   ├── assets/js/             # módulos da aplicação
-│   ├── assets/vendor/         # gerado pelo npm (ignorado pelo Git)
+├── .github/
+│   └── workflows/
+│       ├── ci.yml               # confere o código a cada push e pull request
+│       └── deploy-pages.yml     # publicação no GitHub Pages
+├── docs/
+│   └── capa.webp
+├── ferramentas/
+│   └── copy-assets.mjs          # copia as dependências para public/assets/vendor/
+├── integracoes/
+│   └── roteador-404.mjs         # servidor local com URLs limpas e 404
+├── public/                      # copiado como está para o site
+│   ├── assets/
+│   │   └── js/                  # módulos da aplicação
+│   │       ├── assessment.js
+│   │       ├── constants.js
+│   │       ├── home.js
+│   │       ├── main.js
+│   │       ├── new-workout.js
+│   │       ├── pdf.js
+│   │       ├── storage.js
+│   │       ├── theme.js
+│   │       ├── utils.js
+│   │       └── workout-editor.js
 │   └── favicon.ico
-├── ferramentas/               # cópia das dependências para vendor/
-├── integracoes/               # servidor local com URLs limpas e 404
-├── Dockerfile, nginx.conf     # imagem Docker do site
-├── astro.config.mjs           # endereço do site e base /PDFit
-├── DESIGN.md                  # tokens, telas e decisões de interface
-└── package.json
+├── src/
+│   ├── layouts/
+│   │   └── Base.astro           # <head>, cabeçalho e scripts de todas as telas
+│   ├── pages/
+│   │   ├── 404.astro            # página de erro do GitHub Pages
+│   │   ├── avaliacao.astro      # T04: avaliação física
+│   │   ├── editor-treino.astro  # T03: editor de treino
+│   │   ├── index.astro          # T01: tela principal
+│   │   └── novo-treino.astro    # T02: dados iniciais do treino
+│   └── styles/
+│       └── site.css             # estilos da aplicação
+├── .dockerignore
+├── .editorconfig
+├── .gitignore
+├── .prettierignore
+├── .prettierrc.json
+├── astro.config.mjs             # endereço do site e base /PDFit
+├── DESIGN.md                    # tokens, telas e decisões de interface
+├── Dockerfile                   # imagem Docker
+├── en.md                        # este README em inglês
+├── eslint.config.mjs
+├── LICENSE
+├── nginx.conf                   # servidor da imagem Docker
+├── package-lock.json
+├── package.json
+└── README.md
 ```
 
 As telas navegam entre si por links relativos sem `.html` (`novo-treino`, `editor-treino` e `avaliacao`). O build gera um arquivo por tela (`avaliacao.html`), então os endereços antigos com `.html` continuam funcionando.
