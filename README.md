@@ -556,7 +556,7 @@ Ao atualizar ou fechar a página, os dados poderão ser perdidos, pois não exis
 
 ## Publicação
 
-O deploy é feito pelo GitHub Actions: a cada push na `main` ele roda `npm run build` e publica a pasta `dist/`. Em pull requests roda só o build. Em **Settings > Pages**, a origem deve ser **GitHub Actions**.
+O deploy é feito pelo GitHub Actions: a cada push na `main` ele roda `npm run build` e publica a pasta `dist/`. O CI (`ci.yml`) confere lint, formatação e build a cada push na `main` e em pull requests. Em **Settings > Pages**, a origem deve ser **GitHub Actions**.
 
 ## Status do Projeto
 
