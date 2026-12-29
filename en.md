@@ -54,10 +54,10 @@ Instead of the steps above, with [Docker](https://docs.docker.com/get-started/ge
 
 ```bash
 docker build -t pdfit .
-docker run --rm -p 8080:8080 pdfit
+docker run --rm -p 80:8080 pdfit
 ```
 
-Open `http://localhost:8080/PDFit/`.
+Open `http://localhost/PDFit/`. If port 80 is busy, replace `80:8080` with `8080:8080` and open port 8080.
 
 ## Usage
 

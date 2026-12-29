@@ -69,10 +69,10 @@ Em vez dos passos acima, com o [Docker](https://docs.docker.com/get-started/get-
 
 ```bash
 docker build -t pdfit .
-docker run --rm -p 8080:8080 pdfit
+docker run --rm -p 80:8080 pdfit
 ```
 
-Abra `http://localhost:8080/PDFit/`.
+Abra `http://localhost/PDFit/`. Se a porta 80 estiver ocupada, troque `80:8080` por `8080:8080` e abra na porta 8080.
 
 ## Como usar
 
