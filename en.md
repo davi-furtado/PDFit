@@ -48,6 +48,17 @@ cd PDFit
 npm install
 ```
 
+### With Docker
+
+Instead of the steps above, with [Docker](https://docs.docker.com/get-started/get-docker/) installed, run this in the project folder:
+
+```bash
+docker build -t pdfit .
+docker run --rm -p 8080:8080 pdfit
+```
+
+Open `http://localhost:8080/PDFit/`.
+
 ## Usage
 
 [Visit the site](https://davi-furtado.github.io/PDFit/), enter the personal trainer's name and choose **Criar treino** (create workout) or **Avaliação física** (physical assessment). Fill in the data, check the preview and download the PDF.
@@ -96,6 +107,7 @@ PDFit/
 │   └── favicon.ico
 ├── ferramentas/               # copies the dependencies to vendor/
 ├── integracoes/               # local server with clean URLs and 404
+├── Dockerfile, nginx.conf     # Docker image of the site
 ├── astro.config.mjs           # site address and /PDFit base
 ├── DESIGN.md                  # tokens, screens and interface decisions
 └── package.json

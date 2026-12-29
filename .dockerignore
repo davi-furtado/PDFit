@@ -1,0 +1,11 @@
+.git
+.github
+.gitignore
+.dockerignore
+Dockerfile
+*.md
+docs
+node_modules
+dist
+.astro
+public/assets/vendor
