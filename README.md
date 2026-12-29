@@ -648,6 +648,7 @@ PDFit/
 │       └── site.css             # estilos da aplicação
 ├── .dockerignore
 ├── .editorconfig
+├── .gitattributes
 ├── .gitignore
 ├── .prettierignore
 ├── .prettierrc.json

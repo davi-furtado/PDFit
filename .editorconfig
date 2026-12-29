@@ -15,5 +15,4 @@ indent_size = 2
 indent_size = 2
 
 [*.{bat,cmd,ps1}]
-end_of_line = crlf
 indent_size = 2
