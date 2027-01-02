@@ -15,8 +15,10 @@ export default defineConfig({
     host: true
   },
 
-  /* avaliacao.html em vez de avaliacao/index.html: os endereços continuam
-     iguais aos de antes e o GitHub Pages entrega a versão sem .html. */
+  /*
+    avaliacao.html em vez de avaliacao/index.html: os endereços continuam
+    iguais aos de antes e o GitHub Pages entrega a versão sem .html.
+  */
   build: {
     format: 'preserve'
   },
