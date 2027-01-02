@@ -1,14 +1,17 @@
 ---
-/* =========================================================
-   BASE — o que se repete em todas as telas: <head>, cabeçalho com o alternador de tema e scripts.
+/*
+  =========================================================
+  BASE — o que se repete em todas as telas: <head>, cabeçalho com o alternador de tema e scripts.
 
-   Props:
-     titulo, descricao   texto da aba e da descrição (também vão para o Open Graph)
-     caminho             endereço da tela sem barra ('' = início); gera o canonical e o og:url
-     classeCorpo         classes do <body>
-     pdf                 carrega o html2pdf.js (só nas telas que geram PDF)
-     indexar             false → noindex, sem canonical/Open Graph (página 404)
-   ========================================================= */
+  Props:
+    titulo, descricao   texto da aba e da descrição (também vão para o Open Graph)
+    caminho             endereço da tela sem barra ('' = início); gera o canonical e o og:url
+    classeCorpo         classes do <body>
+    pdf                 carrega o html2pdf.js (só nas telas que geram PDF)
+    indexar             false → noindex, sem canonical/Open Graph (página 404)
+  =========================================================
+*/
+
 import '../styles/site.css'
 
 interface Props {
